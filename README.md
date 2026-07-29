@@ -9,20 +9,56 @@ It includes a `hash-lock` contract and a web frontend for interacting with it.
 
 ## Screenshots
 
-### Contract Deployment
+
+### 1. Contract Deployment
+
+The `hash-lock` contract was successfully built and deployed to the CKB Devnet.
+
 ![Contract Deployment](images/01-contract-deployment.png)
 
-### Deposit
-![Deposit](images/02-deposit.png)
+---
 
-### Hash Lock with 300 CKB
-![Hash Lock](images/03-hash-lock-300ckb.png)
+### 2. Configure the Frontend
 
-### DApp Showing 300 CKB
-![DApp](images/04-dapp-300ckb.png)
+Copied the generated `scripts.json` file into the `frontend/deployment` directory before running the frontend.
 
-### Successful Transfer
-![Transfer](images/05-successful-transfer.png)
+![script.json in deployment directory](images/02a-scripts-json-frontend.png)
+![script.json copied to Frontend](images/02-scripts-json.png)
+
+
+---
+
+### 3. Simple Lock Frontend
+
+The Simple Lock dApp running locally after starting the frontend.
+
+![Simple Lock Homepage](images/03-simple-lock-homepage.png)
+
+---
+
+### 4. Deposit 300 CKB
+
+Deposited **300 CKB** into the generated Hash Lock address using the OffCKB CLI.
+
+![Deposit Terminal](images/04-deposit-terminal.png)
+
+---
+
+### 5. Hash Lock Address Funded
+
+The frontend showing the Hash Lock address with **300 CKB** available for unlocking.
+
+![300 CKB Deposited](images/05-300ckb-deposited.png)
+
+---
+
+### 6. Successful Unlock and Transfer
+
+Successfully unlocked the Hash Lock by providing the correct preimage (`Hello World`) and transferred **100 CKB**.
+
+![Successful Transfer](images/06-successful-transfer.png)
+
+
 ## Project Structure
 
 ```
@@ -58,140 +94,3 @@ Build all contracts:
 pnpm run build
 ```
 
-Build a specific contract:
-
-```bash
-pnpm run build:contract hello-world
-```
-
-### Running Tests
-
-Run all tests:
-
-```bash
-pnpm test
-```
-
-Run tests for a specific contract:
-
-```bash
-pnpm test -- hello-world
-```
-
-### Adding New Contracts
-
-Create a new contract:
-
-```bash
-pnpm run add-contract my-new-contract
-```
-
-This will:
-
-- Create a new contract directory under `contracts/`
-- Generate a basic contract template
-- Create a corresponding test file
-
-## Development
-
-### Contract Development
-
-1. Edit your contract in `contracts/<contract-name>/src/index.typescript`
-2. Build the contract: `pnpm run build:contract <contract-name>`
-3. Run tests: `pnpm test -- <contract-name>`
-
-### Build Output
-
-All contracts are built to the global `dist/` directory:
-
-- `dist/{contract-name}.js` - Bundled JavaScript code
-- `dist/{contract-name}.bc` - Compiled bytecode for CKB execution
-
-### Testing
-
-Tests use the `ckb-testtool` framework to simulate CKB blockchain execution. Each test:
-
-1. Sets up a mock CKB environment
-2. Deploys the contract bytecode
-3. Executes transactions
-4. Verifies results
-
-## Available Scripts
-
-- `build` - Build all contracts
-- `build:contract <name>` - Build a specific contract
-- `test` - Run all tests
-- `add-contract <name>` - Add a new contract
-- `deploy` - Deploy contracts to CKB network
-- `clean` - Remove all build outputs
-- `format` - Format code with Prettier
-
-## Deployment
-
-Deploy your contracts to CKB networks using the built-in deploy script:
-
-### Basic Usage
-
-```bash
-# Deploy to devnet (default)
-pnpm run deploy
-
-# Deploy to testnet
-pnpm run deploy -- --network testnet
-
-# Deploy to mainnet
-pnpm run deploy -- --network mainnet
-```
-
-### Advanced Options
-
-```bash
-# Deploy with upgradable type ID
-pnpm run deploy -- --network testnet --type-id
-
-# Deploy with custom private key
-pnpm run deploy -- --network testnet --privkey 0x...
-
-# Combine multiple options
-pnpm run deploy -- --network testnet --type-id --privkey 0x...
-```
-
-### Available Options
-
-- `--network <network>` - Target network: `devnet`, `testnet`, or `mainnet` (default: `devnet`)
-- `--privkey <privkey>` - Private key for deployment (default: uses offckb's deployer account)
-- `--type-id` - Enable upgradable type ID for contract updates
-
-### Deployment Artifacts
-
-After successful deployment, artifacts are saved to the `deployment/` directory:
-
-- `deployment/scripts.json` - Contract script information
-- `deployment/<network>/<contract>/deployment.toml` - Deployment configuration
-- `deployment/<network>/<contract>/migrations/` - Migration history
-
-## Dependencies
-
-### Core Dependencies
-
-- `@ckb-js-std/bindings` - CKB JavaScript VM bindings
-- `@ckb-js-std/core` - Core CKB JavaScript utilities
-
-### Development Dependencies
-
-- `ckb-testtool` - Testing framework for CKB contracts
-- `esbuild` - Fast JavaScript bundler
-- `jest` - JavaScript testing framework
-- `typescript` - TypeScript compiler
-- `ts-jest` - TypeScript support for Jest
-- `prettier` - Code formatter
-
-## Resources
-
-- [CKB JavaScript VM Documentation](https://github.com/nervosnetwork/ckb-js-vm)
-- [CKB Developer Documentation](https://docs.nervos.org/docs/script/js/js-quick-start)
-- [The Little Book of ckb-js-vm ](https://nervosnetwork.github.io/ckb-js-vm/)
-
-## License
-
-MIT
