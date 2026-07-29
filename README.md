@@ -54,7 +54,7 @@ The frontend confirmed that the Hash Lock address contained **300 CKB**, showing
 
 The frontend showing the Hash Lock address with **300 CKB** available for unlocking.
 
-![300 CKB Deposited](images/05-300ckb-deposited.png)
+![300 CKB Deposited](images/05-300ckb-deposit.png)
 
 ---
 
