@@ -1,14 +1,20 @@
-# simple-lock
+# Simple Lock
 
-A JavaScript/TypeScript dApp demonstrating the `hash-lock` smart contract on CKB.
+This repository contains my completed **Build a Simple Lock** tutorial for the CKB OffCKB campaign. It demonstrates building, deploying, and interacting with a custom `hash-lock` smart contract on the CKB Devnet using the JavaScript VM (`ckb-js-vm`).
+
+The tutorial covers:
+- Building the `hash-lock` contract
+- Deploying the contract to the CKB Devnet
+- Running the frontend dApp
+- Depositing CKB into the generated hash-lock address
+- Unlocking and transferring CKB using the correct preimage
 
 ## Overview
 
 This project demonstrates a full-stack dApp using the CKB JavaScript VM (ckb-js-vm).
 It includes a `hash-lock` contract and a web frontend for interacting with it.
 
-## Screenshots
-
+## Proof of Tutorial Completion
 
 ### 1. Contract Deployment
 
@@ -18,9 +24,9 @@ The `hash-lock` contract was successfully built and deployed to the CKB Devnet.
 
 ---
 
-### 2. Configure the Frontend
+### 2. Copy Deployment Artifacts to the Frontend
 
-Copied the generated `scripts.json` file into the `frontend/deployment` directory before running the frontend.
+Copied the generated `scripts.json` file from the `deployment` directory into the `frontend/deployment` directory before starting the frontend.
 
 ![script.json in deployment directory](images/02a-scripts-json-frontend.png)
 ![script.json copied to Frontend](images/02-scripts-json.png)
@@ -38,13 +44,13 @@ The Simple Lock dApp running locally after starting the frontend.
 
 ### 4. Deposit 300 CKB
 
-Deposited **300 CKB** into the generated Hash Lock address using the OffCKB CLI.
+The frontend confirmed that the Hash Lock address contained **300 CKB**, showing that the deposit was successfully committed on the Devnet.
 
 ![Deposit Terminal](images/04-deposit-terminal.png)
 
 ---
 
-### 5. Hash Lock Address Funded
+### 5. Verify the Deposit
 
 The frontend showing the Hash Lock address with **300 CKB** available for unlocking.
 
@@ -52,9 +58,9 @@ The frontend showing the Hash Lock address with **300 CKB** available for unlock
 
 ---
 
-### 6. Successful Unlock and Transfer
+### 6. Successfully Unlock and Transfer CKB
 
-Successfully unlocked the Hash Lock by providing the correct preimage (`Hello World`) and transferred **100 CKB**.
+Transferred **100 CKB** from the Hash Lock address by providing the correct preimage (`Hello World`). The transaction hash confirms that the custom lock script successfully verified the preimage and accepted the transaction.
 
 ![Successful Transfer](images/06-successful-transfer.png)
 
